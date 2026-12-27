@@ -1,0 +1,6 @@
+drafts/
+node_modules/
+.env
+.cache/
+.hyperframes/
+__pycache__/
