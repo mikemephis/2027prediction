@@ -9,4 +9,4 @@
 Personal use, for WhatsApp Status, Reels and TikTok. Close font match, since only the image exists. Cost BND 0.
 
 ## Status
-Look 3 (Full Dial) chosen 2026-12-27. First draft made; waiting for feedback. No final exported.
+Done. Look 3 (Full Dial). Final exported 2026-12-27: exports/2027-four-seasons-1080x1920.mp4

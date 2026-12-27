@@ -1,6 +1,6 @@
 # 2027: The Four Seasons (15s video) - design
 
-Status: Full Dial look picked; first draft out for review
+Status: approved by Kamal, final exported 2026-12-27
 
 ## Intent
 Turn the "2027 - The Four Seasons" poster into a 15-second vertical video that acts out each season's word instead of showing the poster in pieces. Assumed use: personal yearly theme for WhatsApp Status, Reels and TikTok.
