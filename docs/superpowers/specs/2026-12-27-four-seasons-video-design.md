@@ -1,6 +1,6 @@
 # 2027: The Four Seasons (15s video) - design
 
-Status: waiting for approval
+Status: Full Dial look picked; first draft out for review
 
 ## Intent
 Turn the "2027 - The Four Seasons" poster into a 15-second vertical video that acts out each season's word instead of showing the poster in pieces. Assumed use: personal yearly theme for WhatsApp Status, Reels and TikTok.
@@ -46,7 +46,7 @@ Four-circle poster grid, voiceover, landscape or square versions.
 - Exact easing, line counts, grain and sound levels.
 
 ## Order and checks
-1. Look stills (Paper Dial / Eclipse / Full Dial): waiting for Kamal's pick.
+1. Look stills: done, Full Dial picked.
 2. Low-quality full draft with sound.
 3. Requested fixes, then final export.
 4. Check frames at start, middle, end and each scene change; check spelling, text margins, and size, length, frame rate and sound with ffprobe.

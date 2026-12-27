@@ -9,4 +9,4 @@
 Personal use, for WhatsApp Status, Reels and TikTok. Close font match, since only the image exists. Cost BND 0.
 
 ## Status
-Concept chosen. Look and design not approved yet. No video made.
+Look 3 (Full Dial) chosen 2026-12-27. First draft made; waiting for feedback. No final exported.

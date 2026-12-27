@@ -10,3 +10,4 @@
 
 ## Decisions
 - 2026-12-27: concept is a mix of One Disc and The Sundial.
+- 2026-12-27: look is Full Dial (fills the screen). Project is in work/video; work/make_assets.py makes the sound and paper grain.

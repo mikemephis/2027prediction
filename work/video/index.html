@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Gloock";src:url("assets/fonts/gloock-latin-400-normal.woff2")}
+@font-face{font-family:"Libre Baskerville";src:url("assets/fonts/libre-baskerville-latin-400-normal.woff2")}
+@font-face{font-family:"Libre Baskerville";font-style:italic;src:url("assets/fonts/libre-baskerville-latin-400-italic.woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#14110f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#f0dfbf;font-family:"Libre Baskerville",serif}
+#art{position:absolute;inset:0;z-index:1}
+#grain{position:absolute;inset:0;z-index:9;background:url("assets/grain.png");mix-blend-mode:overlay;opacity:.4;pointer-events:none}
+#stage{position:absolute;left:0;top:-50px;width:1080px;height:1920px;z-index:3}
+.clip{position:absolute}
+.l{position:absolute;white-space:nowrap;text-align:center;line-height:1;text-shadow:0 6px 18px rgba(0,0,0,.45)}
+.season{left:0;top:0;width:1080px;height:1920px}
+.num{left:0;width:1080px;top:500px;font-size:400px;text-shadow:0 14px 34px rgba(0,0,0,.5)}
+.word i{display:inline-block;font-style:normal;text-indent:0}
+.word{left:190px;width:700px;top:1075px;font-size:118px;letter-spacing:8px;text-indent:8px}
+.mon{left:190px;width:700px;top:1212px;font-size:40px;letter-spacing:10px;text-indent:10px}
+.say{left:190px;width:700px;top:1290px;font-size:48px;line-height:1.25;font-style:italic}
+#s2 .word,#s2 .mon,#s2 .say,#s4 .word,#s4 .mon,#s4 .say{left:240px}
+#open,#end{left:0;top:0;width:1080px;height:1920px}
+#o-name{left:140px;width:800px;top:1110px;font-size:50px;letter-spacing:16px;text-indent:16px}
+#e-name{left:140px;width:800px;top:402px;font-size:30px;letter-spacing:13px;text-indent:13px}
+#year{left:140px;width:800px;top:430px;font-family:"Gloock",serif;font-size:290px;line-height:1.05;text-shadow:none}
+#year span{display:inline-block}
+#y0{background:linear-gradient(153deg,#f4e4c4 60%,#e38206 60.3%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#e-sub{left:140px;width:800px;top:728px;font-size:32px;letter-spacing:9px;text-indent:9px}
+#e-t1,#e-t2{left:240px;width:600px;font-size:46px;font-style:italic}
+#e-t1{top:826px}#e-t2{top:888px}
+#e-rom{left:240px;width:600px;top:982px;font-size:29px;letter-spacing:12px;text-indent:12px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+  <canvas id="art" width="1080" height="1920"></canvas>
+  <div id="stage">
+    <div id="open" class="clip" data-start="0" data-duration="1.6" data-track-index="1"><div class="l" id="o-name">ABANG KAMAL</div></div>
+    <div id="s1" class="clip season" data-start="1.6" data-duration="2.4" data-track-index="1"><div class="l num">I</div><div class="l word"><i>E</i><i>N</i><i>D</i><i>U</i><i>R</i><i>E</i></div><div class="l mon">JAN — MAR</div><div class="l say">Stay steady under<br/>pressure.</div></div>
+    <div id="s2" class="clip season" data-start="4" data-duration="2.5" data-track-index="1"><div class="l num">II</div><div class="l word">GROW</div><div class="l mon">APR — JUN</div><div class="l say">Let consistency<br/>show.</div></div>
+    <div id="s3" class="clip season" data-start="6.5" data-duration="2.5" data-track-index="1"><div class="l num">III</div><div class="l word"><i>E</i><i>X</i><i>P</i><i>A</i><i>N</i><i>D</i></div><div class="l mon">JUL — SEP</div><div class="l say">One project.<br/>One direction.</div></div>
+    <div id="s4" class="clip season" data-start="9" data-duration="2.6" data-track-index="1"><div class="l num">IV</div><div class="l word">REFINE</div><div class="l mon">OCT — DEC</div><div class="l say">Keep only<br/>what matters.</div></div>
+    <div id="end" class="clip" data-start="11.6" data-duration="3.4" data-track-index="1">
+      <div class="l" id="e-name">ABANG KAMAL</div>
+      <div class="l" id="year"><span id="y1">2</span><span id="y0">0</span><span id="y2">2</span><span id="y3">7</span></div>
+      <div class="l" id="e-sub">THE FOUR SEASONS</div>
+      <div class="l" id="e-t1">Less perfection.</div><div class="l" id="e-t2">More execution.</div>
+      <div class="l" id="e-rom">MMXXVII</div>
+    </div>
+  </div>
+  <div id="grain"></div>
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="15" data-track-index="5" data-volume="1"></audio>
+</div>
+<script src="lib/dial.js"></script>
+<script>
+const tl=gsap.timeline({paused:true}), p={t:0};
+tl.fromTo(p,{t:0},{t:15,duration:15,ease:"none",onUpdate:()=>drawDial(p.t)},0);
+// text: each season arrives in its own way
+const out=(id,t)=>tl.to(id+" .l",{opacity:0,duration:.16,ease:"power2.in"},t);
+tl.to("#o-name",{opacity:0,duration:.25,ease:"power2.in"},1.25);
+// I: drops like a weight and stops dead
+tl.fromTo("#s1 .num",{opacity:0,scale:1.35},{opacity:1,scale:1,duration:.4,ease:"power4.in"},1.6);
+tl.fromTo("#s1 .word i",{opacity:0,x:i=>(i-2.5)*36},{opacity:1,x:0,duration:.35,ease:"power4.out"},1.95);
+tl.fromTo("#s1 .mon,#s1 .say",{opacity:0},{opacity:1,duration:.25,stagger:.1},2.1);
+out("#s1",3.84);
+// II: grows from the centre
+tl.fromTo("#s2 .num",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.6,ease:"expo.out"},4.08);
+tl.fromTo("#s2 .word",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.5,ease:"expo.out"},4.35);
+tl.fromTo("#s2 .mon,#s2 .say",{opacity:0,y:-18},{opacity:1,y:0,duration:.4,ease:"power3.out",stagger:.12},4.5);
+out("#s2",6.34);
+// III: hits fast, pulls wide
+tl.fromTo("#s3 .num",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:.32,ease:"expo.out"},6.55);
+tl.fromTo("#s3 .word i",{opacity:0,x:i=>(2.5-i)*60},{opacity:1,x:0,duration:.5,ease:"expo.out"},6.8);
+tl.fromTo("#s3 .mon,#s3 .say",{opacity:0,x:-40},{opacity:1,x:0,duration:.35,ease:"power4.out",stagger:.12},6.95);
+out("#s3",8.84);
+// IV: simply becomes clear
+tl.fromTo("#s4 .num",{opacity:0},{opacity:1,duration:.45,ease:"power1.out"},9.3);
+tl.fromTo("#s4 .word",{opacity:0},{opacity:1,duration:.4},9.5);
+tl.fromTo("#s4 .mon,#s4 .say",{opacity:0},{opacity:1,duration:.35,stagger:.12},9.65);
+out("#s4",11.36);
+// ending
+tl.fromTo("#y0",{opacity:0},{opacity:1,duration:.1},12.52);
+tl.fromTo("#y1",{opacity:0,x:120},{opacity:1,x:0,duration:.5,ease:"expo.out"},12.5);
+tl.fromTo("#y2,#y3",{opacity:0,x:-120},{opacity:1,x:0,duration:.5,ease:"expo.out",stagger:.06},12.5);
+tl.fromTo("#e-name,#e-sub",{opacity:0},{opacity:1,duration:.25},12.65);
+tl.fromTo("#e-t1",{opacity:0},{opacity:1,duration:.18},12.78);
+tl.fromTo("#e-t2",{opacity:0},{opacity:1,duration:.18},12.88);
+tl.fromTo("#e-rom",{opacity:0},{opacity:.85,duration:.2},12.95);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+drawDial(0);
+</script>
+</body>
+</html>
